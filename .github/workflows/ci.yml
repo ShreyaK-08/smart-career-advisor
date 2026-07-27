@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-check:
+    name: Server Build & Syntax Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        working-directory: server
+        run: pip install -r requirements.txt
+
+      - name: Compile check (syntax validation)
+        working-directory: server
+        run: python -m py_compile app.py admin_routes.py career_routes.py student_routes.py job_routes.py feedback_routes.py models.py database.py
+
+      - name: Lint (flake8, non-blocking)
+        working-directory: server
+        continue-on-error: true
+        run: |
+          pip install flake8
+          flake8 . --max-line-length=120 --exit-zero

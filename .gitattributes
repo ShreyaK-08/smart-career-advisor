@@ -1,0 +1,13 @@
+# Normalize line endings for consistent diffs across platforms
+* text=auto
+
+*.py text
+*.js text
+*.html text
+*.css text
+*.json text
+*.md text
+
+*.png binary
+*.jpg binary
+*.gif binary
